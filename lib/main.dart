@@ -6,8 +6,17 @@ void main() {
   ));
 }
 
-class NinjaCard extends StatelessWidget {
+class NinjaCard extends StatefulWidget {
   const NinjaCard({super.key});
+
+  @override
+  State<NinjaCard> createState() => _NinjaCardState();
+}
+
+class _NinjaCardState extends State<NinjaCard> {
+
+  int currentLevel = 0;
+
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +33,21 @@ class NinjaCard extends StatelessWidget {
         centerTitle: true,
         backgroundColor: Colors.blue[900],
         elevation: 0,
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          setState(() {
+            if (currentLevel <= 10) {
+              currentLevel += 1;
+            }
+          });
+        },
+        backgroundColor: Colors.blue[900],
+        child: Icon(
+          Icons.add,
+          color: Colors.white,
+          size: 30,
+        ),
       ),
       body: Padding(
         padding: EdgeInsets.fromLTRB(30, 40, 30, 0),
@@ -73,7 +97,7 @@ class NinjaCard extends StatelessWidget {
               height: 5,
             ),
             Text(
-              '8',
+              '$currentLevel',
               style: TextStyle(
                 color: Colors.amberAccent[200],
                 letterSpacing: 2,
@@ -109,3 +133,4 @@ class NinjaCard extends StatelessWidget {
     );
   }
 }
+
